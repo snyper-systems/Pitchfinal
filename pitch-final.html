@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Future Starts Now</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf2f8;--card:#fff;--rose:#ec4899;--rose2:#db2777;--violet:#8b5cf6;--of:#00aff0;--tiktok:#fe2c55;--insta:#e1306c;--insta2:#833ab4;--green:#10b981;--dark:#1e1b3a;--muted:#7c6882;--soft:#a78a9e;--border:rgba(236,72,153,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:linear-gradient(170deg,#fdf2f8 0%,#fce7f3 12%,#f3e8ff 30%,#e0f2fe 50%,#fce7f3 70%,#fff1f2 100%);color:var(--dark);overflow-x:hidden;-webkit-font-smoothing:antialiased;background-attachment:fixed}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes glow{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes shine{0%{left:-100%}100%{left:200%}}
+@keyframes notifSlide{0%{opacity:0;transform:translateX(60px) scale(.8)}10%{opacity:1;transform:translateX(0) scale(1)}90%{opacity:1;transform:translateX(0) scale(1)}100%{opacity:0;transform:translateX(-60px) scale(.8)}}
+@keyframes countGlow{0%,100%{text-shadow:0 0 10px rgba(236,72,153,.15)}50%{text-shadow:0 0 30px rgba(236,72,153,.3)}}
+@keyframes bgPan{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@keyframes orbFloat{0%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-20px) scale(1.1)}66%{transform:translate(-20px,15px) scale(.95)}100%{transform:translate(0,0) scale(1)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fade{opacity:0;transform:translateY(40px);transition:all .9s cubic-bezier(.16,1,.3,1)}.fade.v{opacity:1;transform:none}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--tiktok),var(--insta),var(--of));z-index:999;box-shadow:0 0 12px rgba(236,72,153,.4)}
+.grid-bg{position:fixed;inset:0;background-image:linear-gradient(rgba(139,92,246,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0}
+.orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0}
+.orb-1{top:-10%;right:-5%;width:500px;height:500px;background:radial-gradient(circle,rgba(236,72,153,.1),transparent);animation:orbFloat 15s ease-in-out infinite}
+.orb-2{bottom:-10%;left:-5%;width:400px;height:400px;background:radial-gradient(circle,rgba(0,175,240,.08),transparent);animation:orbFloat 20s ease-in-out infinite 5s}
+.orb-3{top:40%;left:50%;width:300px;height:300px;background:radial-gradient(circle,rgba(139,92,246,.07),transparent);animation:orbFloat 18s ease-in-out infinite 10s}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 28px;display:flex;justify-content:space-between;align-items:center;transition:all .4s}
+nav.s{background:rgba(253,242,248,.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(236,72,153,.06);box-shadow:0 2px 20px rgba(236,72,153,.05)}
+.logo{font-family:'Playfair Display',serif;font-size:18px;font-weight:800;background:linear-gradient(135deg,var(--tiktok),var(--insta),var(--of));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;transition:color .3s}.nav-links a:hover{color:var(--dark)}
+.nav-cta{background:linear-gradient(135deg,var(--rose),var(--violet))!important;color:#fff!important;padding:8px 22px;border-radius:10px;font-weight:700!important;box-shadow:0 4px 18px rgba(236,72,153,.2)}
+@media(max-width:640px){.nav-links{display:none}}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 20px 80px;position:relative}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:30px;background:rgba(236,72,153,.06);border:1px solid rgba(236,72,153,.12);font-size:12px;color:var(--rose);font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:32px;animation:slideUp .8s ease both}
+.hero-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--rose);animation:glow 2s ease-in-out infinite}
+.hero h1{font-size:clamp(36px,7vw,64px);font-weight:800;font-family:'Playfair Display',serif;line-height:1.1;margin-bottom:24px;animation:slideUp .8s ease .15s both}
+.hero h1 .l1{display:block;color:var(--dark)}
+.hero h1 .l2{display:block;background:linear-gradient(135deg,var(--tiktok),var(--insta),var(--insta2));background-size:200% auto;animation:shimmer 3s linear infinite;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero h1 .l3{display:block;background:linear-gradient(135deg,var(--of),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero>p{color:var(--muted);font-size:18px;line-height:1.7;max-width:500px;margin-bottom:40px;animation:slideUp .8s ease .3s both}
+.hero-cta{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--tiktok),var(--insta),var(--insta2));color:#fff;padding:18px 48px;border-radius:16px;font-size:17px;font-weight:700;text-decoration:none;position:relative;overflow:hidden;animation:slideUp .8s ease .45s both;transition:transform .3s,box-shadow .3s;box-shadow:0 8px 32px rgba(236,72,153,.25)}
+.hero-cta:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(236,72,153,.35)}
+.hero-cta .shine{position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);animation:shine 3s ease-in-out infinite}
+.notif-container{position:absolute;right:-20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px;pointer-events:none}
+@media(max-width:768px){.notif-container{display:none}}
+.notif{background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:14px;padding:12px 18px;display:flex;align-items:center;gap:12px;min-width:240px;animation:notifSlide 4s ease-in-out infinite;box-shadow:0 4px 20px rgba(236,72,153,.08)}
+.notif:nth-child(2){animation-delay:1.3s}.notif:nth-child(3){animation-delay:2.6s}
+.notif .ni{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.stats-row{display:flex;gap:2px;margin-top:56px;animation:slideUp .8s ease .6s both;border-radius:20px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 28px rgba(236,72,153,.06)}
+.stat-block{flex:1;padding:28px 20px;text-align:center;background:rgba(255,255,255,.7);backdrop-filter:blur(10px);position:relative}
+.stat-block::after{content:'';position:absolute;right:0;top:20%;height:60%;width:1px;background:var(--border)}
+.stat-block:last-child::after{display:none}
+.stat-num{font-size:32px;font-weight:800;font-family:'Playfair Display',serif;animation:countGlow 4s ease-in-out infinite}
+.stat-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin-bottom:6px;font-weight:600}
+.stat-sub{font-size:11px;color:var(--soft);margin-top:4px}
+.section{padding:100px 0}
+.stag{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:18px}
+.stit{font-size:clamp(28px,4vw,40px);font-weight:800;font-family:'Playfair Display',serif;margin-bottom:10px;line-height:1.2}
+.ssub{color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:44px;max-width:520px}
+.glass{background:rgba(255,255,255,.75);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:20px;padding:32px;transition:all .4s;box-shadow:0 4px 24px rgba(236,72,153,.04)}
+.glass:hover{border-color:rgba(236,72,153,.15);background:rgba(255,255,255,.88);box-shadow:0 8px 32px rgba(236,72,153,.08)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:640px){.compare{grid-template-columns:1fr}}
+.old-way{background:linear-gradient(145deg,#fff0f0,#ffe8e8);border:1px solid rgba(239,68,68,.15);border-radius:24px;padding:36px}
+.smart-way{background:linear-gradient(145deg,#ecfdf5,#d1fae5);border:1px solid rgba(16,185,129,.15);border-radius:24px;padding:36px;position:relative;overflow:hidden}
+.smart-way::before{content:'';position:absolute;top:-50%;right:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent,rgba(16,185,129,.04),transparent);animation:spin 10s linear infinite}
+.ctit{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:2px;margin-bottom:24px;display:flex;align-items:center;gap:8px}
+.old-way .ctit{color:#ef4444}.smart-way .ctit{color:var(--green)}
+.ci{display:flex;gap:12px;margin-bottom:18px;align-items:flex-start}
+.ci span{font-size:16px;flex-shrink:0;margin-top:2px}
+.ci p{font-size:13.5px;line-height:1.6;margin:0;color:var(--muted)}
+.phone-section{display:flex;align-items:center;gap:60px;margin-top:60px}
+@media(max-width:768px){.phone-section{flex-direction:column;gap:40px}}
+.phone{width:280px;height:560px;background:linear-gradient(145deg,#1e1b3a,#2d1b4e);border-radius:36px;border:3px solid rgba(139,92,246,.25);padding:12px;flex-shrink:0;box-shadow:0 20px 60px rgba(139,92,246,.15)}
+.phone-screen{width:100%;height:100%;background:linear-gradient(145deg,#1a1a2e,#2d1b3d);border-radius:28px;overflow:hidden;padding:16px;display:flex;flex-direction:column;color:#f8f8f8}
+.pn{padding:12px;border-radius:14px;display:flex;align-items:center;gap:10px;animation:fadeUp .6s ease both;margin-bottom:8px}
+.pn:nth-child(1){animation-delay:.3s}.pn:nth-child(2){animation-delay:.6s}.pn:nth-child(3){animation-delay:.9s}.pn:nth-child(4){animation-delay:1.2s}.pn:nth-child(5){animation-delay:1.5s}
+.pni{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.platforms{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:500px){.platforms{grid-template-columns:1fr}}
+.pc{border-radius:20px;padding:28px;text-align:center;border:1px solid var(--border);transition:all .5s cubic-bezier(.175,.885,.32,1.275);background:rgba(255,255,255,.65);backdrop-filter:blur(8px)}
+.pc:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 16px 40px rgba(236,72,153,.1)}
+.timeline{position:relative;padding-left:60px}
+.timeline::before{content:'';position:absolute;left:22px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--tiktok),var(--insta),var(--of),var(--green))}
+.tli{position:relative;margin-bottom:16px}
+.tld{position:absolute;left:-48px;top:20px;width:16px;height:16px;border-radius:50%;border:3px solid}
+.tld::after{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;animation:glow 2s ease-in-out infinite;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.tlc{border-radius:18px;padding:24px 28px;border:1px solid var(--border);transition:all .4s;background:rgba(255,255,255,.6);backdrop-filter:blur(8px)}
+.tlc:hover{border-color:rgba(236,72,153,.15);transform:translateX(6px);box-shadow:0 8px 28px rgba(236,72,153,.06)}
+.tlb{display:inline-block;padding:3px 12px;border-radius:8px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.tlt{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tlt span{font-size:11px;background:rgba(255,255,255,.6);border:1px solid var(--border);padding:4px 10px;border-radius:6px;color:var(--muted)}
+.earn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:640px){.earn-grid{grid-template-columns:1fr}}
+.ec{border-radius:22px;padding:28px;text-align:center;border:1px solid var(--border);transition:all .4s;position:relative;overflow:hidden;background:rgba(255,255,255,.65);backdrop-filter:blur(8px)}
+.ec:hover{transform:translateY(-6px);box-shadow:0 12px 36px rgba(236,72,153,.08)}
+.ec.feat{border-color:rgba(236,72,153,.2);box-shadow:0 4px 24px rgba(236,72,153,.06)}
+.ec.feat::before{content:'MOST COMMON';position:absolute;top:14px;right:-24px;background:linear-gradient(135deg,var(--tiktok),var(--insta));color:#fff;font-size:8px;font-weight:800;padding:4px 30px;transform:rotate(45deg);letter-spacing:1px}
+.ea{font-size:36px;font-weight:800;font-family:'Playfair Display',serif;margin:8px 0 4px}
+.et{font-size:12px;font-weight:700;padding:6px 14px;border-radius:8px;display:inline-block;margin-top:12px}
+.cta-box{position:relative;border-radius:28px;padding:56px 40px;text-align:center;overflow:hidden;background:linear-gradient(135deg,rgba(254,44,85,.06),rgba(225,48,108,.06),rgba(0,175,240,.04));border:1px solid rgba(236,72,153,.1)}
+.cta-box::before{content:'';position:absolute;inset:-2px;border-radius:30px;background:linear-gradient(135deg,var(--tiktok),var(--insta),var(--of));z-index:-1;opacity:.1;animation:bgPan 8s ease-in-out infinite;background-size:300% 300%}
+.cta-deal{display:inline-flex;gap:32px;background:rgba(255,255,255,.7);border:1px solid var(--border);border-radius:16px;padding:20px 36px;flex-wrap:wrap;justify-content:center;margin:28px 0}
+.cta-deal .sep{width:1px;background:rgba(236,72,153,.1);align-self:stretch}
+.cta-btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--tiktok),var(--insta),var(--insta2));color:#fff;padding:18px 52px;border-radius:16px;font-size:17px;font-weight:700;border:none;cursor:pointer;position:relative;overflow:hidden;font-family:'Outfit',sans-serif;box-shadow:0 8px 32px rgba(236,72,153,.25);transition:all .3s}
+.cta-btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(236,72,153,.35)}
+.cta-btn .shine{position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);animation:shine 3s ease-in-out infinite}
+.fq{border:1px solid var(--border);border-radius:16px;margin-bottom:8px;overflow:hidden;transition:all .3s;background:rgba(255,255,255,.5)}
+.fq.open{border-color:rgba(236,72,153,.15);background:rgba(255,255,255,.85);box-shadow:0 4px 20px rgba(236,72,153,.06)}
+.fq-q{width:100%;padding:20px 24px;border:none;background:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;text-align:left;font-family:'Outfit',sans-serif;color:var(--dark);font-size:15px;font-weight:600}
+.fq-q .plus{color:var(--rose);font-size:20px;transition:transform .3s}.fq.open .plus{transform:rotate(45deg)}
+.fq-a{max-height:0;overflow:hidden;transition:max-height .4s,padding .3s;padding:0 24px}
+.fq.open .fq-a{max-height:200px;padding:0 24px 20px}
+.fq-a p{color:var(--muted);font-size:14px;line-height:1.7}
+.footer{text-align:center;padding:40px 20px 60px;color:var(--soft);font-size:11px}
+.mo-bg{display:none;position:fixed;inset:0;background:rgba(30,27,58,.5);backdrop-filter:blur(8px);z-index:999;align-items:center;justify-content:center;padding:20px}
+.mo-bg.open{display:flex}
+.mo{background:#fff;border:1px solid var(--border);border-radius:24px;padding:32px;max-width:520px;width:100%;max-height:85vh;overflow-y:auto;animation:scaleIn .3s ease;box-shadow:0 20px 60px rgba(236,72,153,.12)}
+.mo-x{background:rgba(236,72,153,.06);border:none;width:36px;height:36px;border-radius:12px;cursor:pointer;font-size:16px;color:var(--muted);display:flex;align-items:center;justify-content:center}.mo-x:hover{background:rgba(236,72,153,.12);color:var(--dark)}
+.chat-b{padding:10px 16px;border-radius:16px;max-width:80%;font-size:13px;line-height:1.5;margin-bottom:8px}
+.ch-fan{background:#f5f0f2;border:1px solid rgba(236,72,153,.06);border-bottom-left-radius:4px;color:var(--dark)}
+.ch-you{background:linear-gradient(135deg,var(--rose),var(--violet));color:#fff;border-bottom-right-radius:4px;margin-left:auto}
+.ch-s{font-size:9px;font-weight:700;opacity:.5;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+.mo-note{background:rgba(139,92,246,.06);border-left:3px solid var(--violet);border-radius:12px;padding:14px 18px;margin-bottom:14px}
+.mo-note p,.mo-bonus p{font-size:12.5px;color:var(--muted);line-height:1.6;margin:0}
+.mo-bonus{background:rgba(0,175,240,.06);border-left:3px solid var(--of);border-radius:12px;padding:14px 18px;margin-bottom:14px}
+.mo-earn{text-align:center;padding:14px;background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.12);border-radius:12px;font-size:14px;font-weight:700;color:var(--green)}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="grid-bg"></div>
+<div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+<nav id="nav"><div class="logo">&#10024; YourFuture</div><div class="nav-links"><a href="#why">Why This</a><a href="#reach">Platforms</a><a href="#week">Your Week</a><a href="#earn">Earnings</a><a href="#start" class="nav-cta">Let's Talk</a></div></nav>
+<div class="wrap">
+<section class="hero" id="top">
+<div class="hero-tag"><div class="dot"></div> Now accepting new creators</div>
+<h1><span class="l1">Same confidence.</span><span class="l2">Real money.</span><span class="l3">Zero risk.</span></h1>
+<p>You already have what it takes. We just make sure you get paid for it &#8212; without ever putting yourself in danger.</p>
+<a href="#start" class="hero-cta"><span class="shine"></span>Show me how &#10140;</a>
+<div class="notif-container">
+<div class="notif"><div class="ni" style="background:rgba(16,185,129,.1)">&#128176;</div><div><div style="font-size:12px;color:var(--muted)">New subscriber</div><div style="font-size:14px;font-weight:800;color:var(--green)">+&#8364;19.99</div></div></div>
+<div class="notif"><div class="ni" style="background:rgba(236,72,153,.08)">&#127873;</div><div><div style="font-size:12px;color:var(--muted)">Fan sent a tip</div><div style="font-size:14px;font-weight:800;color:var(--green)">+&#8364;50.00</div></div></div>
+<div class="notif"><div class="ni" style="background:rgba(139,92,246,.08)">&#128275;</div><div><div style="font-size:12px;color:var(--muted)">PPV unlocked</div><div style="font-size:14px;font-weight:800;color:var(--green)">+&#8364;25.00</div></div></div>
+</div>
+<div class="stats-row">
+<div class="stat-block"><div class="stat-label">Top earners</div><div class="stat-num" style="color:var(--tiktok)" id="c1">&#8364;0</div><div class="stat-sub">/month</div></div>
+<div class="stat-block"><div class="stat-label">Average</div><div class="stat-num" style="color:var(--insta)" id="c2">&#8364;0</div><div class="stat-sub">/month</div></div>
+<div class="stat-block"><div class="stat-label">Your time</div><div class="stat-num" style="color:var(--of)">2-6h</div><div class="stat-sub">/month total</div></div>
+</div>
+</section>
+
+<section class="section" id="why">
+<div class="fade"><div class="stag" style="background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.1);color:#ef4444">&#128737; The Truth</div>
+<h2 class="stit">Two ways to use what you've got.<br><span style="color:var(--green)">Only one</span> doesn't destroy you.</h2>
+<p class="ssub">You're smart enough to know the difference.</p></div>
+<div class="fade compare">
+<div class="old-way"><div class="ctit">&#10060; The old way</div><div class="ci"><span>&#128556;</span><p>Strangers touching you. Men you'd never choose. No control over who, when, where.</p></div><div class="ci"><span>&#128566;</span><p>Dark alleys, hotel rooms, dangerous situations. Always looking over your shoulder.</p></div><div class="ci"><span>&#128336;</span><p>One client, one hour. Your body is your time clock.</p></div><div class="ci"><span>&#129324;</span><p>Clients who disrespect you, push boundaries, treat you like nothing.</p></div><div class="ci"><span>&#128148;</span><p>No future. No growth. Grinding until you break.</p></div></div>
+<div class="smart-way"><div class="ctit">&#10004; The smart way</div><div class="ci"><span>&#127968;</span><p>Work from your couch. Nobody touches you. Your body stays yours.</p></div><div class="ci"><span>&#128274;</span><p>Completely anonymous. No one knows. You're invisible and in control.</p></div><div class="ci"><span>&#128640;</span><p>Shoot once, earn forever. One set goes to hundreds of paying fans.</p></div><div class="ci"><span>&#128150;</span><p>Fans who adore you, tip you, come back because they like you.</p></div><div class="ci"><span>&#128176;</span><p>A real business. Recurring income. Freedom after one year.</p></div></div>
+</div>
+<div class="fade phone-section">
+<div class="phone"><div class="phone-screen"><div style="text-align:center;padding:8px 0 16px;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:12px"><div style="font-size:14px;font-weight:700">&#128176; Your Earnings Today</div><div style="font-size:10px;color:#8888aa">Tuesday, 2:34 PM</div></div>
+<div class="pn" style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.15)"><div class="pni" style="background:rgba(16,185,129,.2)">&#128176;</div><div style="flex:1"><div style="font-size:11px;color:#8888aa">New subscriber</div><div style="font-size:13px;font-weight:700;color:#34d399">+&#8364;19.99</div></div></div>
+<div class="pn" style="background:rgba(232,184,75,.1);border:1px solid rgba(232,184,75,.15)"><div class="pni" style="background:rgba(232,184,75,.2)">&#127873;</div><div style="flex:1"><div style="font-size:11px;color:#8888aa">Fan tipped</div><div style="font-size:13px;font-weight:700;color:#f5d280">+&#8364;35.00</div></div></div>
+<div class="pn" style="background:rgba(244,114,182,.1);border:1px solid rgba(244,114,182,.15)"><div class="pni" style="background:rgba(244,114,182,.2)">&#128275;</div><div style="flex:1"><div style="font-size:11px;color:#8888aa">PPV unlocked</div><div style="font-size:13px;font-weight:700;color:#f472b6">+&#8364;15.00</div></div></div>
+<div class="pn" style="background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.15)"><div class="pni" style="background:rgba(139,92,246,.2)">&#128172;</div><div style="flex:1"><div style="font-size:11px;color:#8888aa">Custom request</div><div style="font-size:13px;font-weight:700;color:#a78bfa">+&#8364;50.00</div></div></div>
+<div class="pn" style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.15)"><div class="pni" style="background:rgba(16,185,129,.2)">&#128176;</div><div style="flex:1"><div style="font-size:11px;color:#8888aa">3 new subscribers</div><div style="font-size:13px;font-weight:700;color:#34d399">+&#8364;59.97</div></div></div>
+<div style="text-align:center;padding:12px 0 4px;border-top:1px solid rgba(255,255,255,.06);margin-top:auto"><span style="font-size:10px;color:#8888aa">TODAY'S TOTAL</span><div style="font-size:22px;font-weight:800;color:#34d399">&#8364;179.96</div></div>
+</div></div>
+<div>
+<h3 style="font-size:22px;font-weight:800;margin-bottom:12px;font-family:'Playfair Display',serif">This is a random <span style="color:var(--insta)">Tuesday afternoon.</span></h3>
+<p style="color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:20px">You were at the gym. Having coffee. Watching Netflix. And your phone just kept buzzing with money notifications.</p>
+<p style="color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:20px">While you live your life, the AI handles fan messages, automation posts content, subscribers keep paying. Every. Single. Day.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<div style="background:rgba(255,255,255,.75);border:1px solid var(--border);border-radius:12px;padding:12px 16px;flex:1;min-width:100px;text-align:center"><div style="font-size:11px;color:var(--muted)">While you slept</div><div style="font-size:18px;font-weight:800;color:var(--green)">&#8364;89</div></div>
+<div style="background:rgba(255,255,255,.75);border:1px solid var(--border);border-radius:12px;padding:12px 16px;flex:1;min-width:100px;text-align:center"><div style="font-size:11px;color:var(--muted)">This week</div><div style="font-size:18px;font-weight:800;color:var(--insta)">&#8364;847</div></div>
+<div style="background:rgba(255,255,255,.75);border:1px solid var(--border);border-radius:12px;padding:12px 16px;flex:1;min-width:100px;text-align:center"><div style="font-size:11px;color:var(--muted)">This month</div><div style="font-size:18px;font-weight:800;color:var(--tiktok)">&#8364;4,200</div></div>
+</div></div></div></section>
+
+<section class="section" id="reach">
+<div class="fade"><div class="stag" style="background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.12);color:var(--violet)">&#127758; Your Reach</div>
+<h2 class="stit">We go where your fans are.<br><span style="color:var(--insta)">Every platform. Every day.</span></h2>
+<p class="ssub">You shoot once. We turn it into 15-25 daily posts across every channel.</p></div>
+<div class="fade platforms">
+<div class="pc"><div style="font-size:40px">&#128248;</div><h3 style="color:var(--insta);font-size:17px;font-weight:700;margin:6px 0">Instagram</h3><p style="color:var(--muted);font-size:12.5px;line-height:1.5">Reels, stories & aesthetic posts that build your brand and convert followers.</p><div style="display:inline-block;padding:4px 14px;border-radius:8px;font-size:11px;font-weight:700;margin-top:14px;background:rgba(225,48,108,.08);color:var(--insta)">3x daily</div></div>
+<div class="pc"><div style="font-size:40px">&#127916;</div><h3 style="color:var(--tiktok);font-size:17px;font-weight:700;margin:6px 0">TikTok</h3><p style="color:var(--muted);font-size:12.5px;line-height:1.5">Viral clips that reach millions. One video = hundreds of new subscribers.</p><div style="display:inline-block;padding:4px 14px;border-radius:8px;font-size:11px;font-weight:700;margin-top:14px;background:rgba(254,44,85,.08);color:var(--tiktok)">2-3x daily</div></div>
+<div class="pc"><div style="font-size:40px">&#129530;</div><h3 style="color:var(--of);font-size:17px;font-weight:700;margin:6px 0">Reddit</h3><p style="color:var(--muted);font-size:12.5px;line-height:1.5">#1 traffic source for creators. Right subreddits, right timing. Loyal fans.</p><div style="display:inline-block;padding:4px 14px;border-radius:8px;font-size:11px;font-weight:700;margin-top:14px;background:rgba(0,175,240,.08);color:var(--of)">5-10x daily</div></div>
+<div class="pc"><div style="font-size:40px">&#120143;</div><h3 style="color:var(--violet);font-size:17px;font-weight:700;margin:6px 0">X (Twitter)</h3><p style="color:var(--muted);font-size:12.5px;line-height:1.5">Engagement tweets & viral threads. Personality brings fans who pay monthly.</p><div style="display:inline-block;padding:4px 14px;border-radius:8px;font-size:11px;font-weight:700;margin-top:14px;background:rgba(139,92,246,.08);color:var(--violet)">3-5x daily</div></div>
+</div>
+<div class="fade glass" style="text-align:center;padding:24px;margin-top:20px"><p style="font-size:15px;font-weight:600"><span style="background:linear-gradient(135deg,var(--tiktok),var(--insta));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:24px;font-weight:800">15-25 posts per day.</span> <span style="color:var(--muted)">All automated. You do nothing.</span></p></div>
+</section>
+
+<section class="section" id="week">
+<div class="fade"><div class="stag" style="background:rgba(0,175,240,.06);border:1px solid rgba(0,175,240,.12);color:var(--of)">&#128197; Your Week</div>
+<h2 class="stit">One day of work.<br><span style="color:var(--tiktok)">Six days of earning.</span></h2>
+<p class="ssub">You show up once. We handle the other 164 hours.</p></div>
+<div class="fade timeline">
+<div class="tli"><div class="tld" style="border-color:var(--tiktok);color:var(--tiktok)"></div><div class="tlc"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px"><h3 style="font-size:16px;font-weight:800;color:var(--tiktok)">Day 1 &#8212; Content Day &#128248;</h3><div class="tlb" style="background:rgba(254,44,85,.1);color:var(--tiktok)">YOUR DAY &#8226; 3-4 HRS</div></div><p style="color:var(--muted);font-size:13.5px;line-height:1.65">We meet up or you send material. Photos, clips, behind-the-scenes. We guide you on everything.</p><div class="tlt"><span>&#128247; Photos</span><span>&#127909; Videos</span><span>&#127916; TikToks</span><span>&#128241; Stories</span></div></div></div>
+<div class="tli"><div class="tld" style="border-color:var(--insta);color:var(--insta)"></div><div class="tlc"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px"><h3 style="font-size:16px;font-weight:800;color:var(--insta)">Day 2 &#8212; Edit & Format &#9999;&#65039;</h3><div class="tlb" style="background:rgba(225,48,108,.08);color:var(--insta)">WE DO THIS</div></div><p style="color:var(--muted);font-size:13.5px;line-height:1.65">Right sizes, formats, hashtags, captions. Every platform gets custom content.</p><div class="tlt"><span>&#127912; Retouch</span><span>&#128208; Resize</span><span>#&#65039;&#8419; Hashtags</span><span>&#9997; Captions</span></div></div></div>
+<div class="tli"><div class="tld" style="border-color:var(--of);color:var(--of)"></div><div class="tlc"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px"><h3 style="font-size:16px;font-weight:800;color:var(--of)">Day 3 &#8212; Schedule & Automate &#128302;</h3><div class="tlb" style="background:rgba(0,175,240,.08);color:var(--of)">WE DO THIS</div></div><p style="color:var(--muted);font-size:13.5px;line-height:1.65">3x daily at 10AM, 3PM, 9PM. Every channel. Fully automated.</p><div class="tlt"><span>&#128197; Calendar</span><span>&#9201; Auto 3x/day</span><span>&#127760; All platforms</span></div></div></div>
+<div class="tli"><div class="tld" style="border-color:var(--green);color:var(--green)"></div><div class="tlc"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px"><h3 style="font-size:16px;font-weight:800;color:var(--green)">Day 4-5 &#8212; Growth &#128176;</h3><div class="tlb" style="background:rgba(16,185,129,.08);color:var(--green)">WE DO THIS</div></div><p style="color:var(--muted);font-size:13.5px;line-height:1.65">AI chats fans 24/7. PPV at optimal times. Welcome messages. Money flows.</p><div class="tlt"><span>&#128172; AI chats</span><span>&#128140; PPV</span><span>&#128176; Tips</span></div></div></div>
+<div class="tli"><div class="tld" style="border-color:var(--violet);color:var(--violet)"></div><div class="tlc"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px"><h3 style="font-size:16px;font-weight:800;color:var(--muted)">Day 6-7 &#8212; Autopilot &#127796;</h3><div class="tlb" style="background:rgba(139,92,246,.08);color:var(--violet)">AUTOMATIC</div></div><p style="color:var(--muted);font-size:13.5px;line-height:1.65">System runs. Posts go out. Fans get replied to. Money comes in.</p></div></div>
+</div>
+<div class="fade glass" style="text-align:center;padding:28px;margin-top:32px;border-color:rgba(16,185,129,.12)"><p style="font-size:16px;font-weight:700;color:var(--green)">Your work: <span style="font-size:24px">3-4 hours.</span> <span style="color:var(--muted);font-weight:400">The other 164? Live your life.</span></p></div>
+</section>
+
+<section class="section" id="earn">
+<div class="fade"><div class="stag" style="background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.12);color:var(--green)">&#128176; The Numbers</div>
+<h2 class="stit">Here's what you can <span style="color:var(--tiktok)">actually earn.</span></h2>
+<p class="ssub">Three scenarios. Real numbers.</p></div>
+<div class="fade earn-grid">
+<div class="ec"><div style="font-size:36px">&#127800;</div><h3 style="font-size:18px;font-weight:700;color:var(--violet);margin-top:6px">Easy Pace</h3><p style="font-size:12px;color:var(--muted);margin:6px 0">1-2 shoots/month</p><div class="ea" style="color:var(--violet)">&#8364;3,000</div><div style="font-size:11px;color:var(--muted)">/month at year 1</div><div class="et" style="background:rgba(139,92,246,.08);color:var(--violet)">Year 1: &#8364;14,400</div></div>
+<div class="ec feat"><div style="font-size:36px">&#128156;</div><h3 style="font-size:18px;font-weight:700;color:var(--insta);margin-top:6px">Consistent</h3><p style="font-size:12px;color:var(--muted);margin:6px 0">Weekly content</p><div class="ea" style="color:var(--insta)">&#8364;10,000</div><div style="font-size:11px;color:var(--muted)">/month at year 1</div><div class="et" style="background:rgba(236,72,153,.08);color:var(--insta)">Year 1: &#8364;78,000</div></div>
+<div class="ec"><div style="font-size:36px">&#128142;</div><h3 style="font-size:18px;font-weight:700;color:var(--tiktok);margin-top:6px">All In</h3><p style="font-size:12px;color:var(--muted);margin:6px 0">Daily content</p><div class="ea" style="color:var(--tiktok)">&#8364;20,000</div><div style="font-size:11px;color:var(--muted)">/month at year 1</div><div class="et" style="background:rgba(254,44,85,.08);color:var(--tiktok)">Year 1: &#8364;156,000</div></div>
+</div>
+<div class="fade" style="margin-top:40px">
+<h3 style="font-size:20px;font-weight:800;font-family:'Playfair Display',serif;margin-bottom:6px">Where does the money come from?</h3>
+<p style="color:var(--muted);font-size:13px;margin-bottom:20px">Tap any card &#128071;</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
+<div class="glass" style="text-align:center;cursor:pointer;padding:22px" onclick="openM(0)"><div style="font-size:24px">&#128172;</div><div style="font-size:22px;font-weight:800;color:var(--tiktok)">60-70%</div><div style="font-size:11px;font-weight:700">DMs</div></div>
+<div class="glass" style="text-align:center;cursor:pointer;padding:22px" onclick="openM(1)"><div style="font-size:24px">&#128274;</div><div style="font-size:22px;font-weight:800;color:var(--violet)">15-20%</div><div style="font-size:11px;font-weight:700">Subs</div></div>
+<div class="glass" style="text-align:center;cursor:pointer;padding:22px" onclick="openM(2)"><div style="font-size:24px">&#127916;</div><div style="font-size:22px;font-weight:800;color:var(--of)">10-15%</div><div style="font-size:11px;font-weight:700">PPV</div></div>
+<div class="glass" style="text-align:center;cursor:pointer;padding:22px" onclick="openM(3)"><div style="font-size:24px">&#127873;</div><div style="font-size:22px;font-weight:800;color:var(--green)">5-10%</div><div style="font-size:11px;font-weight:700">Tips</div></div>
+</div></div></section>
+
+<section class="section" id="faq"><div class="fade"><h2 class="stit">Questions?</h2><p class="ssub">Fair enough.</p></div><div class="fade" id="faqlist"></div></section>
+
+<section class="section" id="start"><div class="fade cta-box">
+<div style="font-size:44px;margin-bottom:16px">&#129309;</div>
+<h2 style="font-size:clamp(26px,4vw,34px);font-weight:800;font-family:'Playfair Display',serif;margin-bottom:16px">Ready to start earning?</h2>
+<p style="color:var(--muted);font-size:16px;line-height:1.75;max-width:480px;margin:0 auto">Fair split, on paper. No fine print. Cancel anytime.</p>
+<div class="cta-deal"><div><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;font-weight:600">You</div><div style="font-size:15px;font-weight:700;color:var(--tiktok)">Content only</div></div><div class="sep"></div><div><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;font-weight:600">We handle</div><div style="font-size:15px;font-weight:700;color:var(--violet)">Everything else</div></div><div class="sep"></div><div><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;font-weight:600">Contract</div><div style="font-size:15px;font-weight:700;color:var(--green)">Cancel anytime</div></div></div>
+<button class="cta-btn"><span class="shine"></span>Let's talk &#128172;</button>
+</div></section>
+</div>
+<div class="footer">&#10024; Real projections for OnlyFans & Fansly</div>
+<div class="mo-bg" id="mo" onclick="closeM()"><div class="mo" onclick="event.stopPropagation()" id="mc"></div></div>
+<script>
+window.addEventListener("scroll",function(){document.getElementById("nav").classList.toggle("s",scrollY>50);document.getElementById("prog").style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+"%"});
+function ac(id,t,d){var e=document.getElementById(id),s=0,i=t/(d/16),r=new IntersectionObserver(function(en){if(en[0].isIntersecting){r.disconnect();var tm=setInterval(function(){s+=i;if(s>=t){e.textContent="\u20AC"+t.toLocaleString();clearInterval(tm)}else e.textContent="\u20AC"+Math.floor(s).toLocaleString()},16)}},{threshold:.5});r.observe(e)}
+ac("c1",20000,2200);ac("c2",10000,2000);
+var F=[{q:"What content do I create?",a:"Whatever you're comfortable with. We discuss together. You set boundaries, always."},{q:"How much time?",a:"2-3 hours per month. One shoot day. We handle everything else."},{q:"Identity protected?",a:"100%. Face optional. Many top creators stay anonymous."},{q:"Payments?",a:"Platforms pay your bank directly, weekly or bi-weekly."},{q:"Can I stop?",a:"Anytime. No lock-in, no penalties, no drama."},{q:"No following?",a:"Most start from zero. That's what our 15-25 daily posts are for."}];
+var fh="";F.forEach(function(f,i){fh+='<div class="fq" id="f'+i+'"><button class="fq-q" onclick="tf('+i+')"><span>'+f.q+'</span><span class="plus">+</span></button><div class="fq-a"><p>'+f.a+'</p></div></div>'});document.getElementById("faqlist").innerHTML=fh;
+function tf(i){var e=document.getElementById("f"+i),o=e.classList.contains("open");document.querySelectorAll(".fq").forEach(function(x){x.classList.remove("open")});if(!o)e.classList.add("open")}
+var M=[
+{icon:"\u{1F4AC}",title:"DMs",sub:"60-70%",content:'<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px"><div class="chat-b ch-fan"><div class="ch-s">Fan</div>Custom requests?</div><div class="chat-b ch-you"><div class="ch-s">You (AI)</div>Of course! What did you have in mind?</div><div class="chat-b ch-fan"><div class="ch-s">Fan</div>Custom set in red? Extra \u20AC</div><div class="chat-b ch-you"><div class="ch-s">You (AI)</div>\u20AC50 for 10 photos \u{1F48B}</div><div class="chat-b ch-fan"><div class="ch-s">Fan</div>Yes!! Take my money</div></div>',note:"AI chats 24/7 in your voice.",bonus:"30 min/day personal = double DM income.",earnings:"\u20AC15-80 per conversation"},
+{icon:"\u{1F512}",title:"Subscriptions",sub:"15-20%",content:'<div style="margin-bottom:20px"><div style="background:rgba(139,92,246,.04);border:1px solid rgba(139,92,246,.1);border-radius:14px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div><b style="color:var(--violet)">Basic</b><div style="font-size:11px;color:var(--muted)">Feed + posts</div></div><div style="background:var(--violet);color:#fff;padding:6px 14px;border-radius:8px;font-weight:800;font-size:13px">\u20AC9.99</div></div><div style="background:rgba(236,72,153,.04);border:1px solid rgba(236,72,153,.08);border-radius:14px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div><b style="color:var(--rose)">VIP</b><div style="font-size:11px;color:var(--muted)">+ exclusive</div></div><div style="background:var(--rose);color:#fff;padding:6px 14px;border-radius:8px;font-weight:800;font-size:13px">\u20AC19.99</div></div><div style="background:rgba(0,175,240,.04);border:1px solid rgba(0,175,240,.08);border-radius:14px;padding:14px;display:flex;justify-content:space-between;align-items:center"><div><b style="color:var(--of)">Diamond</b><div style="font-size:11px;color:var(--muted)">+ custom + 1on1</div></div><div style="background:var(--of);color:#fff;padding:6px 14px;border-radius:8px;font-weight:800;font-size:13px">\u20AC49.99</div></div></div>',note:"Monthly autopilot.",earnings:"100 subs \u00D7 \u20AC15 = \u20AC1,500/mo"},
+{icon:"\u{1F3AC}",title:"PPV",sub:"10-15%",content:'<div style="margin-bottom:20px"><div style="background:rgba(236,72,153,.03);border:1px solid rgba(236,72,153,.08);border-radius:14px;padding:16px;margin-bottom:10px"><p style="font-size:13px;margin-bottom:10px">Special set \u{1F525}</p><div style="background:rgba(236,72,153,.06);border-radius:10px;padding:10px;text-align:center;margin-bottom:8px"><b style="color:var(--rose)">\u{1F512} Unlock \u20AC15</b></div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted)"><span>47 unlocked</span><span style="color:var(--green);font-weight:700">\u20AC705</span></div></div></div>',note:"Shoot once, send to all.",earnings:"200 fans \u00D7 \u20AC15 = \u20AC3,000"},
+{icon:"\u{1F381}",title:"Tips",sub:"5-10%",content:'<div style="margin-bottom:20px"><div style="background:rgba(236,72,153,.03);border:1px solid var(--border);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span>\u2764\uFE0F Tipped</span><div style="background:rgba(16,185,129,.08);color:var(--green);padding:4px 12px;border-radius:8px;font-weight:700">+\u20AC20</div></div><div style="background:rgba(236,72,153,.03);border:1px solid var(--border);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span>\u{1F381} Gift</span><div style="background:rgba(16,185,129,.08);color:var(--green);padding:4px 12px;border-radius:8px;font-weight:700">+\u20AC50</div></div></div>',note:"Tip menu = easy money.",earnings:"\u20AC200-500/mo passive"}
+];
+function openM(i){var m=M[i],h='<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px"><div><div style="font-size:32px;margin-bottom:6px">'+m.icon+'</div><h3 style="font-size:20px;font-weight:800;font-family:Playfair Display,serif;margin:0 0 4px">'+m.title+'</h3><p style="font-size:12.5px;color:var(--muted)">'+m.sub+'</p></div><button class="mo-x" onclick="closeM()">\u2715</button></div>'+m.content+'<div class="mo-note"><p><strong>How:</strong> '+m.note+'</p></div>';if(m.bonus)h+='<div class="mo-bonus"><p><strong>Tip:</strong> '+m.bonus+'</p></div>';h+='<div class="mo-earn">'+m.earnings+'</div>';document.getElementById("mc").innerHTML=h;document.getElementById("mo").classList.add("open");document.body.style.overflow="hidden"}
+function closeM(){document.getElementById("mo").classList.remove("open");document.body.style.overflow=""}
+var obs=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting)e.target.classList.add("v")})},{threshold:.1});
+document.querySelectorAll(".fade").forEach(function(el){obs.observe(el)});
+</script>
+</body>
+</html>
